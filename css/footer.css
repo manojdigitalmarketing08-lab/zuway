@@ -1,0 +1,47 @@
+/* ==========================================================
+   FOOTER
+   ========================================================== */
+.site-footer {
+  background: var(--ink-900);
+  color: rgba(255, 255, 255, 0.7);
+  padding: 64px 0 24px;
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--line-light);
+}
+
+.footer-brand p {
+  font-size: 0.9rem;
+  margin: 14px 0 16px;
+  max-width: 32ch;
+}
+.footer-phone {
+  font-family: var(--font-mono);
+  color: var(--gold-400);
+  font-weight: 600;
+}
+
+.footer-col h4 {
+  font-family: var(--font-body);
+  color: var(--paper-0);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 14px;
+}
+.footer-col a {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+.footer-col a:hover { color: var(--gold-400); }
+
+.footer-bottom {
+  padding-top: 20px;
+  font-size: 0.8rem;
+}

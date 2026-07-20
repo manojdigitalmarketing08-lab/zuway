@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zuway — Book a Cab in Madurai</title>
+  <meta name="description" content="Zuway offers local, outstation, and airport cab bookings in Madurai. Transparent fares, verified drivers, on-time pick-up.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Icons (Lucide via CDN, static SVGs used inline instead to avoid JS dependency) -->
+
+  <!-- Stylesheet -->
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/header.css">
+<link rel="stylesheet" href="css/footer.css">
+
+  <!-- Favicon placeholder -->
+  <link rel="icon" href="data:,">
+</head>
+<body>
+
+<!-- header starts-->
+  <div id="header"></div>
+<!-- header ends-->
+
+  <!-- ============ HERO + BOOKING TICKET ============ -->
+  <section class="hero" id="book">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Local · Outstation · Airport</p>
+        <h1>Madurai's ride, <br>booked in a minute.</h1>
+        <p class="hero-sub">From temple-street errands to a sunrise run to Rameswaram — one number, one app, no haggling over fare.</p>
+        <div class="hero-stats">
+          <div><strong>8,400+</strong><span>Rides this month</span></div>
+          <div><strong>4.7 / 5</strong><span>Average rating</span></div>
+          <div><strong>24×7</strong><span>Dispatch desk</span></div>
+        </div>
+      </div>
+
+      <!-- Signature: ticket-style booking widget -->
+      <form class="ticket booking-ticket">
+        <div class="ticket-row ticket-head">
+          <span class="ticket-label">Boarding</span>
+          <span class="ticket-code">ZUW–001</span>
+        </div>
+
+        <div class="ticket-field-group">
+          <div class="ticket-field">
+            <label for="pickup">Pick-up</label>
+            <input type="text" id="pickup" placeholder="Anna Bus Stand, Madurai">
+          </div>
+          <div class="ticket-field">
+            <label for="drop">Drop</label>
+            <input type="text" id="drop" placeholder="Rameswaram">
+          </div>
+        </div>
+
+        <div class="ticket-punch" aria-hidden="true"></div>
+
+        <div class="ticket-field-group ticket-field-group--tight">
+          <div class="ticket-field">
+            <label for="date">Date</label>
+            <input type="date" id="date">
+          </div>
+          <div class="ticket-field">
+            <label for="time">Time</label>
+            <input type="time" id="time">
+          </div>
+        </div>
+
+        <div class="ticket-field">
+          <label for="triptype">Trip type</label>
+          <select id="triptype">
+            <option>Oneway Trip</option>
+            <option>Round Trip</option>
+            <option>Hourly Rental</option>
+            <option>Airport Transfer</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary ticket-submit">Check Fare &amp; Book</button>
+        <p class="ticket-fine">*Toll, parking &amp; GST charged extra. Fixed fare, no surge.</p>
+      </form>
+    </div>
+
+
+    <!-- ============ TRUST STRIP (floating, no own background) ============ 
+    <div class="trust-strip">
+      <div class="container">
+        <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-5 g-3 justify-content-center text-center">
+
+          <div class="col">
+            <div class="trust-card d-flex flex-column align-items-center justify-content-center gap-2 rounded-4 h-100">
+              <span class="trust-icon-badge"><span class="trust-icon">⭐</span></span>
+              <span class="trust-title">Rated by customers</span>
+              <span class="trust-sub">4.7 / 5 avg</span>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="trust-card d-flex flex-column align-items-center justify-content-center gap-2 rounded-4 h-100">
+              <span class="trust-icon-badge"><span class="trust-icon">🕐</span></span>
+              <span class="trust-title">24/7 Support</span>
+              <span class="trust-sub">Always on call</span>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="trust-card d-flex flex-column align-items-center justify-content-center gap-2 rounded-4 h-100">
+              <span class="trust-icon-badge"><span class="trust-icon">🧑‍✈️</span></span>
+              <span class="trust-title">Professional Drivers</span>
+              <span class="trust-sub">Verified &amp; trained</span>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="trust-card d-flex flex-column align-items-center justify-content-center gap-2 rounded-4 h-100">
+              <span class="trust-icon-badge"><span class="trust-icon">🧼</span></span>
+              <span class="trust-title">Sanitized Vehicles</span>
+              <span class="trust-sub">Cleaned every trip</span>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="trust-card d-flex flex-column align-items-center justify-content-center gap-2 rounded-4 h-100">
+              <span class="trust-icon-badge"><span class="trust-icon">💳</span></span>
+              <span class="trust-title">Transparent Pricing</span>
+              <span class="trust-sub">No hidden fees</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>-->
+  </section>
+
+  
+
+  <!-- ============ ABOUT US ============ -->
+<section class="about section-fade" id="about">
+  <div class="container about-inner">
+
+    <div class="about-copy">
+      <p class="eyebrow eyebrow--capsule">About Zuway</p>
+      <h2 class="section-title">Built by people who actually drive these roads</h2>
+      <p class="about-lead">Outstation booking in Madurai used to mean phone calls, guesswork, and a fare that changed at the toll gate. We fixed that — one dispatch desk, one fixed quote, drivers who know the Kodai ghats and the Rameswaram causeway by heart.</p>
+
+      <ul class="about-list">
+        <li><span class="about-check">✓</span> Fare locked before you confirm — no toll-gate surprises</li>
+        <li><span class="about-check">✓</span> Every driver background-checked and route-trained</li>
+        <li><span class="about-check">✓</span> Live GPS trip-sharing for family back home</li>
+        <li><span class="about-check">✓</span> Human dispatch desk, 24×7 — no bot loop</li>
+      </ul>
+
+      <a href="#book" class="btn btn-primary">Book your first ride</a>
+    </div>
+
+    <div class="about-media">
+      <img src="images/our-approach.webp" alt="Zuway driver beside cab on a Madurai outstation route">
+      <div class="about-stat">
+        <strong>6+</strong>
+        <span>Years on these roads</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ OUR FLEET ============ -->
+<section class="fleet section-fade" id="fleet">
+
+
+  <div class="container">
+    <div class="section-head-row">
+      <div>
+        <p class="eyebrow eyebrow--capsule">Our Fleet</p>
+        <h2 class="section-title">A cab for every kind of trip</h2>
+      </div>
+      <a href="#book" class="section-link">Check fares →</a>
+    </div>
+
+    <div class="row g-4 mt-2">
+
+     <div class="col-12 col-sm-6 col-lg-3">
+      <article class="fleet-card h-100">
+        <div class="fleet-media">
+          <img src="images/fleet-mini.jpg" alt="Mini hatchback cab">
+          <span class="fleet-tag">Most booked</span>
+        </div>
+        <div class="fleet-body">
+          <h3>Mini</h3>
+          <div class="fleet-specs">
+            <span>👤 4</span>
+            <span>🧳 2 bags</span>
+          </div>
+          <p class="fleet-desc">Best for city rides and short oneway trips.</p>
+          <div class="fleet-price">
+            <span class="fleet-price-value">₹11</span>
+            <span class="fleet-price-note">/km onwards</span>
+          </div>
+          <a href="#book" class="btn btn-outline">Book Mini</a>
+        </div>
+      </article>
+     </div>
+
+    <div class="col-12 col-sm-6 col-lg-3">
+      <article class="fleet-card h-100">
+        <div class="fleet-media">
+          <img src="images/fleet-sedan.jpg" alt="Sedan cab">
+        </div>
+        <div class="fleet-body">
+          <h3>Sedan</h3>
+          <div class="fleet-specs">
+            <span>👤 4</span>
+            <span>🧳 3 bags</span>
+          </div>
+          <p class="fleet-desc">Extra legroom for outstation and airport runs.</p>
+          <div class="fleet-price">
+            <span class="fleet-price-value">₹14</span>
+            <span class="fleet-price-note">/km onwards</span>
+          </div>
+          <a href="#book" class="btn btn-outline">Book Sedan</a>
+        </div>
+      </article>
+    </div>
+
+
+    <div class="col-12 col-sm-6 col-lg-3">
+      <article class="fleet-card h-100">
+        <div class="fleet-media">
+          <img src="images/fleet-suv.jpg" alt="SUV cab">
+        </div>
+        <div class="fleet-body">
+          <h3>SUV</h3>
+          <div class="fleet-specs">
+            <span>👤 6-7</span>
+            <span>🧳 4 bags</span>
+          </div>
+          <p class="fleet-desc">Room for family or group trips to Kodai and beyond.</p>
+          <div class="fleet-price">
+            <span class="fleet-price-value">₹19</span>
+            <span class="fleet-price-note">/km onwards</span>
+          </div>
+          <a href="#book" class="btn btn-outline">Book SUV</a>
+        </div>
+      </article>
+    </div>
+
+
+
+    <div class="col-12 col-sm-6 col-lg-3">
+      <article class="fleet-card h-100">
+        <div class="fleet-media">
+          <img src="images/fleet-tempo.jpg" alt="Tempo traveller">
+        </div>
+        <div class="fleet-body">
+          <h3>Tempo Traveller</h3>
+          <div class="fleet-specs">
+            <span>👤 12-14</span>
+            <span>🧳 8 bags</span>
+          </div>
+          <p class="fleet-desc">Group tours, temple visits, and events.</p>
+          <div class="fleet-price">
+            <span class="fleet-price-value">₹28</span>
+            <span class="fleet-price-note">/km onwards</span>
+          </div>
+          <a href="#book" class="btn btn-outline">Book Tempo</a>
+        </div>
+      </article>
+    </div>
+
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ============ OUR SERVICES ============ -->
+<section class="our-services bg-black section-fade" id="our-services">
+  <div class="container">
+    <p class="eyebrow eyebrow--capsule eyebrow--on-dark">Our Services</p>
+    <h2 class="section-title">Taxi services we offer</h2>
+    <p class="services-lead">Four ways to book with Zuway — each with a fixed quote up front, verified drivers, and no surge pricing, whether it's a five-minute city hop or a five-day outstation run.</p>
+
+    <div class="services-slider" id="servicesSlider">
+
+      <!-- LEFT: horizontal image slider -->
+      <div class="services-media">
+        <div class="services-media-track" id="mediaTrack">
+          <div class="services-media-slide" style="background-image:url('images/hero-full.webp')"></div>
+          <div class="services-media-slide" style="background-image:url('images/our-approach.webp')"></div>
+          <div class="services-media-slide" style="background-image:url('images/testimonial.webp')"></div>
+          <div class="services-media-slide" style="background-image:url('images/why-choose.webp')"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: vertical card slider -->
+      <div class="services-cards">
+        <div class="services-cards-track" id="cardsTrack">
+
+          <div class="services-cards-slide">
+            <span class="services-slide-num">01</span>
+            <h3>Oneway Trip</h3>
+            <p>Point A to point B, city or outstation. Pay only for the distance you travel — not the driver's return leg.</p>
+            <a href="oneway.html" class="services-slide-link">Explore Oneway <span>→</span></a>
+          </div>
+
+          <div class="services-cards-slide">
+            <span class="services-slide-num">02</span>
+            <h3>Round Trip</h3>
+            <p>Multi-day outstation travel with the same cab and driver waiting at every stop on your itinerary.</p>
+            <a href="round-trip.html" class="services-slide-link">Explore Round Trip <span>→</span></a>
+          </div>
+
+          <div class="services-cards-slide">
+            <span class="services-slide-num">03</span>
+            <h3>Hourly Rental</h3>
+            <p>Block a cab by the hour for shopping, temple visits, or multi-stop city errands. Wait time included.</p>
+            <a href="hourly-rental.html" class="services-slide-link">Explore Hourly <span>→</span></a>
+          </div>
+
+          <div class="services-cards-slide">
+            <span class="services-slide-num">04</span>
+            <h3>Airport Transfer</h3>
+            <p>Flight-tracked pick-up at Madurai Airport — your driver waits even if you land late.</p>
+            <a href="airport-transfer.html" class="services-slide-link">Explore Airport <span>→</span></a>
+          </div>
+
+        </div>
+
+        <div class="services-dots" id="servicesDots">
+          <button class="services-dot active" data-index="0" aria-label="Show Oneway Trip"></button>
+          <button class="services-dot" data-index="1" aria-label="Show Round Trip"></button>
+          <button class="services-dot" data-index="2" aria-label="Show Hourly Rental"></button>
+          <button class="services-dot" data-index="3" aria-label="Show Airport Transfer"></button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ COVERAGE ============ -->
+<section class="coverage bg-black" id="coverage">
+  <div class="container">
+
+    <div class="section-head-row">
+      <div>
+        <p class="eyebrow eyebrow--capsule eyebrow--on-dark">Coverage · Western Tamil Nadu</p>
+        <h2 class="section-title">Major cities we run</h2>
+        <p class="coverage-sub">Twenty-one cities across the west — from Coimbatore's mills to Kanyakumari's coastline. One dispatch desk, one fixed fare, however far off the highway your stop is.</p>
+      </div>
+      <a href="#routes" class="section-link">See popular routes →</a>
+    </div>
+
+   <div class="coverage-grid">
+  <a href="#book" class="coverage-chip">Coimbatore</a>
+  <a href="#book" class="coverage-chip">Salem</a>
+  <a href="#book" class="coverage-chip">Chennai</a>
+  <a href="#book" class="coverage-chip">Tirupur</a>
+  <a href="#book" class="coverage-chip">Trichy</a>
+  <a href="#book" class="coverage-chip">Karur</a>
+  <a href="#book" class="coverage-chip">Namakkal</a>
+  <a href="#book" class="coverage-chip">Madurai</a>
+  <a href="#book" class="coverage-chip">Pollachi</a>
+  <a href="#book" class="coverage-chip">Erode</a>
+  <a href="#book" class="coverage-chip">Vellore</a>
+  <a href="#book" class="coverage-chip">Hosur</a>
+  <a href="#book" class="coverage-chip">Tirunelveli</a>
+  <a href="#book" class="coverage-chip">Thanjavur</a>
+  <a href="#book" class="coverage-chip">Mettupalayam</a>
+  <a href="#book" class="coverage-chip">Dindigul</a>
+  <a href="#book" class="coverage-chip">Villupuram</a>
+  <a href="#book" class="coverage-chip">Krishnagiri</a>
+  <a href="#book" class="coverage-chip">Thoothukudi</a>
+  <a href="#book" class="coverage-chip">Kanyakumari</a>
+  <a href="#book" class="coverage-chip">Nagercoil</a>
+</div>
+      
+
+  </div>
+</section>
+
+
+<!-- ============ HOW TO BOOK ============ -->
+<section class="how-to-book" id="how-it-works">
+  <div class="container">
+
+    <div class="section-head-row">
+  <div>
+    <p class="eyebrow eyebrow--capsule">How It Works</p>
+    <h2 class="section-title">Booked in four steps</h2>
+    <p class="how-to-book-lead">No app download, no back-and-forth calls — just fill the ticket, get your fixed fare, and watch your driver arrive.</p>
+  </div>
+  <a href="#book" class="section-link">Start booking →</a>
+</div>
+
+
+<div class="steps-vertical" id="stepsVertical">
+  <div class="steps-track">
+    <div class="steps-track-fill" id="stepsTrackFill"></div>
+  </div>
+  <div class="steps-car" id="stepsCar" aria-hidden="true">🚕</div>
+
+  <div class="step-row step-row--left" data-step="0">
+    <div class="step-copy">
+      <h3>Pick your trip type</h3>
+      <p>Oneway, round trip, hourly rental, or airport transfer — choose what fits your plan.</p>
+    </div>
+    <span class="step-number">01</span>
+    <div class="step-spacer"></div>
+  </div>
+
+  <div class="step-row step-row--right" data-step="1">
+    <div class="step-spacer"></div>
+    <span class="step-number">02</span>
+    <div class="step-copy">
+      <h3>Enter pickup &amp; drop</h3>
+      <p>Type your locations into the ticket, set date and time, and we do the routing.</p>
+    </div>
+  </div>
+
+  <div class="step-row step-row--left" data-step="2">
+    <div class="step-copy">
+      <h3>Confirm your fixed fare</h3>
+      <p>See the full quote upfront — km, hours, tolls included. No surge, no surprises.</p>
+    </div>
+    <span class="step-number">03</span>
+    <div class="step-spacer"></div>
+  </div>
+
+  <div class="step-row step-row--right" data-step="3">
+    <div class="step-spacer"></div>
+    <span class="step-number">04</span>
+    <div class="step-copy">
+      <h3>Track your ride live</h3>
+      <p>Your driver's on the way. Share the trip link so family can follow along.</p>
+    </div>
+  </div>
+
+</div>
+
+    <div class="how-to-book-cta">
+      <a href="#book" class="btn btn-primary">Book your first ride</a>
+    </div>
+
+  </div>
+</section>
+
+  <!-- ============ TRIP TYPES ============ 
+  <section class="trip-types" id="trips">
+    <div class="container">
+      <h2 class="section-title">Pick your kind of trip</h2>
+      <div class="card-grid card-grid--4">
+
+        <article class="trip-card">
+          <div class="trip-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
+          </div>
+          <h3>Oneway Trip</h3>
+          <p>Point A to point B. Pay only for the distance you travel, not the driver's return leg.</p>
+          <a href="#" class="trip-link">Book oneway →</a>
+        </article>
+
+        <article class="trip-card">
+          <div class="trip-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 2l4 4-4 4M3 11V9a4 4 0 014-4h14M7 22l-4-4 4-4M21 13v2a4 4 0 01-4 4H3"/></svg>
+          </div>
+          <h3>Round Trip</h3>
+          <p>Multi-day outstation trips with the same cab and driver waiting at every stop.</p>
+          <a href="#" class="trip-link">Book round trip →</a>
+        </article>
+
+        <article class="trip-card">
+          <div class="trip-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          </div>
+          <h3>Hourly Rental</h3>
+          <p>Shopping, temple visits, city errands — block the cab by the hour, stop wherever.</p>
+          <a href="#" class="trip-link">Book by hour →</a>
+        </article>
+
+        <article class="trip-card">
+          <div class="trip-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 16l20-6-6 20-3-8-8-3z"/></svg>
+          </div>
+          <h3>Airport Transfer</h3>
+          <p>Flight-tracked pick-up at Madurai Airport, so your driver waits even if you land late.</p>
+          <a href="#" class="trip-link">Book airport ride →</a>
+        </article>
+
+      </div>
+    </div>
+  </section> -->
+
+ <!-- ============ WHY CHOOSE US ============ -->
+<section class="why section-fade" id="why">
+  <div class="container why-inner">
+    <div class="why-copy">
+      <p class="eyebrow eyebrow--capsule">Why Zuway</p>
+      <h2 class="section-title">Built for how Madurai actually travels</h2>
+      <p class="why-sub">No commission-hungry drivers, no surge pricing during temple festivals. Just a fare you're told upfront, and a driver who shows up.</p>
+      <a href="#book" class="btn btn-primary">Book your ride →</a>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-item">
+        <span class="why-number">01</span>
+        <h3>Fixed fare, quoted first</h3>
+        <p>Your fare is shown before you confirm — km, hours and tolls included in the estimate.</p>
+      </div>
+      <div class="why-item">
+        <span class="why-number">02</span>
+        <h3>Verified local drivers</h3>
+        <p>Every driver is background-checked and trained on the outstation routes they run.</p>
+      </div>
+      <div class="why-item">
+        <span class="why-number">03</span>
+        <h3>Live trip tracking</h3>
+        <p>Share your trip link with family — they can watch the route in real time.</p>
+      </div>
+      <div class="why-item">
+        <span class="why-number">04</span>
+        <h3>24×7 dispatch desk</h3>
+        <p>Call or WhatsApp any hour — a human answers, not a bot loop.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CUSTOMER REVIEWS ============ -->
+<section class="reviews" id="reviews">
+  <div class="container reviews-inner">
+
+    <div class="reviews-copy">
+      <p class="eyebrow eyebrow--capsule">Customer Reviews</p>
+      <h2 class="section-title">Riders who've made the trip</h2>
+      <p class="reviews-sub">No commission-hungry drivers, no surge pricing — just real trips, told straight.</p>
+
+      <div class="reviews-nav">
+        <button class="reviews-arrow" id="reviewPrev" aria-label="Previous review">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15l6-6 6 6"/></svg>
+        </button>
+        <span class="reviews-counter" id="reviewCounter">01 / 03</span>
+        <button class="reviews-arrow" id="reviewNext" aria-label="Next review">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="reviews-stage">
+
+      <div class="reviews-track-wrap">
+        <div class="reviews-track" id="reviewsTrack">
+
+          <article class="ticket review-ticket">
+            <div class="ticket-row ticket-head">
+              <span class="ticket-label">Verified rider</span>
+              <span class="ticket-code">★★★★★</span>
+            </div>
+            <p class="review-quote">"Booked a Rameswaram trip at 6am — driver was outside my gate in ten minutes. Fare matched the quote to the rupee, toll receipts and all."</p>
+            <div class="ticket-punch" aria-hidden="true"></div>
+            <div class="review-meta">
+              <span class="review-avatar">S</span>
+              <div>
+                <span class="review-name">Selvam K.</span>
+                <span class="review-route">MDU → RMD · Oneway</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="ticket review-ticket">
+            <div class="ticket-row ticket-head">
+              <span class="ticket-label">Verified rider</span>
+              <span class="ticket-code">★★★★★</span>
+            </div>
+            <p class="review-quote">"Used the hourly rental for a full day of temple visits. Driver knew every shortcut and waited without a single complaint at each stop."</p>
+            <div class="ticket-punch" aria-hidden="true"></div>
+            <div class="review-meta">
+              <span class="review-avatar">P</span>
+              <div>
+                <span class="review-name">Priya R.</span>
+                <span class="review-route">Madurai City · Hourly</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="ticket review-ticket">
+            <div class="ticket-row ticket-head">
+              <span class="ticket-label">Verified rider</span>
+              <span class="ticket-code">★★★★☆</span>
+            </div>
+            <p class="review-quote">"Late-night flight into Madurai and the driver was tracking it — waiting at arrivals when I landed. No calls, no confusion, just showed up."</p>
+            <div class="ticket-punch" aria-hidden="true"></div>
+            <div class="review-meta">
+              <span class="review-avatar">A</span>
+              <div>
+                <span class="review-name">Arun V.</span>
+                <span class="review-route">Airport Transfer</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <div class="ticket-machine" aria-hidden="true">
+        <div class="ticket-machine-slot"></div>
+        <div class="ticket-machine-face">
+          <span class="ticket-machine-label">Zuway · Ticket Dispenser</span>
+          <span class="ticket-machine-led"></span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <!-- ============ POPULAR ROUTES / FARE TICKETS ============ 
+  <section class="routes" id="routes">
+    <div class="container">
+      <div class="section-head-row">
+  <div>
+    <p class="eyebrow eyebrow--capsule">How It Works</p>
+    <h2 class="section-title">Booked in four steps</h2>
+    <p class="how-to-book-lead">No app download, no back-and-forth calls — just fill the ticket, get your fixed fare, and watch your driver arrive.</p>
+  </div>
+  <a href="#book" class="section-link">Start booking →</a>
+</div>
+
+      <div class="card-grid card-grid--3">
+
+        <div class="ticket route-ticket">
+          <div class="ticket-row ticket-head">
+            <span class="ticket-label">Route</span>
+            <span class="ticket-code">MDU–KDK</span>
+          </div>
+          <h3>Madurai → Kodaikanal</h3>
+          <div class="route-meta">
+            <span>120 km</span>
+            <span>·</span>
+            <span>~3.5 hrs</span>
+          </div>
+          <div class="ticket-punch" aria-hidden="true"></div>
+          <div class="route-price">
+            <span class="route-price-value">₹2,150</span>
+            <span class="route-price-note">onwards, mini cab</span>
+          </div>
+          <a href="#" class="btn btn-outline">Book this route</a>
+        </div>
+
+        <div class="ticket route-ticket">
+          <div class="ticket-row ticket-head">
+            <span class="ticket-label">Route</span>
+            <span class="ticket-code">MDU–RMD</span>
+          </div>
+          <h3>Madurai → Rameswaram</h3>
+          <div class="route-meta">
+            <span>170 km</span>
+            <span>·</span>
+            <span>~4 hrs</span>
+          </div>
+          <div class="ticket-punch" aria-hidden="true"></div>
+          <div class="route-price">
+            <span class="route-price-value">₹2,890</span>
+            <span class="route-price-note">onwards, mini cab</span>
+          </div>
+          <a href="#" class="btn btn-outline">Book this route</a>
+        </div>
+
+        <div class="ticket route-ticket">
+          <div class="ticket-row ticket-head">
+            <span class="ticket-label">Route</span>
+            <span class="ticket-code">MDU–PLN</span>
+          </div>
+          <h3>Madurai → Palani</h3>
+          <div class="route-meta">
+            <span>120 km</span>
+            <span>·</span>
+            <span>~2.5 hrs</span>
+          </div>
+          <div class="ticket-punch" aria-hidden="true"></div>
+          <div class="route-price">
+            <span class="route-price-value">₹1,950</span>
+            <span class="route-price-note">onwards, mini cab</span>
+          </div>
+          <a href="#" class="btn btn-outline">Book this route</a>
+        </div>
+
+      </div>
+    </div>
+  </section>-->
+
+  <!-- ============ APP CTA STRIP ============ -->
+  <section class="app-cta">
+    <div class="container app-cta-inner">
+      <div>
+        <h2>Get the Zuway app</h2>
+        <p>Track fares, save routes, and rebook your last trip in two taps.</p>
+      </div>
+      <div class="app-buttons">
+        <a href="#" class="btn btn-store">▶ Google Play</a>
+        <a href="#" class="btn btn-store">🍎 App Store</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+<section class="faq" id="faq">
+  <div class="container faq-inner">
+
+    <div class="faq-copy">
+      <p class="eyebrow eyebrow--capsule">FAQs</p>
+      <h2 class="section-title">Questions, answered</h2>
+      <p class="faq-sub">Everything riders usually ask before their first Zuway trip. Can't find it here — call the dispatch desk, 24×7.</p>
+      <a href="tel:+910000000000" class="btn btn-outline faq-call">Call dispatch desk</a>
+    </div>
+
+    <div class="faq-list">
+
+      <details class="faq-item" open>
+        <summary class="faq-question">
+          <span class="faq-number">01</span>
+          <span class="faq-question-text">How is the fare calculated?</span>
+          <span class="faq-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="faq-answer">
+          <p>Your fare is quoted upfront on the ticket before you confirm — base km rate, estimated tolls, and driver allowance for outstation trips are all included. No surge pricing, no meter running while you wait.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-question">
+          <span class="faq-number">02</span>
+          <span class="faq-question-text">Can I cancel or reschedule a booking?</span>
+          <span class="faq-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="faq-answer">
+          <p>Yes — cancel free up to 2 hours before pickup. Inside that window, a small cancellation charge applies to cover the driver's dispatch. Rescheduling is free any time before the driver starts the trip.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-question">
+          <span class="faq-number">03</span>
+          <span class="faq-question-text">Are drivers background-verified?</span>
+          <span class="faq-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="faq-answer">
+          <p>Every driver goes through ID and license verification plus a background check before onboarding, and is trained on the specific outstation routes they run — Kodaikanal ghats, Rameswaram causeway, and beyond.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-question">
+          <span class="faq-number">04</span>
+          <span class="faq-question-text">What payment methods do you accept?</span>
+          <span class="faq-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="faq-answer">
+          <p>UPI, cards, and cash are all accepted directly with the driver at trip end. For corporate or repeat bookings, we also support invoiced monthly billing — ask the dispatch desk to set this up.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-question">
+          <span class="faq-number">05</span>
+          <span class="faq-question-text">Do you cover destinations outside Madurai?</span>
+          <span class="faq-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="faq-answer">
+          <p>Yes — Kodaikanal, Rameswaram, Palani, Thoothukudi, Kanyakumari, and Nagercoil are all regular outstation routes, alongside local city rides and airport transfers within Madurai.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-question">
+          <span class="faq-number">06</span>
+          <span class="faq-question-text">Do I need to download an app to book?</span>
+          <span class="faq-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="faq-answer">
+          <p>No — book directly on this site with the ticket form, or call/WhatsApp the dispatch desk. The app is available if you want saved routes and one-tap rebooking, but it's never required.</p>
+        </div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<div id="footer"></div>
+
+<!-- header footer script-->
+ <script>
+function loadComponent(id, file) {
+    const xhr = new XMLHttpRequest();
+    xhr.open('GET', file, true);
+    xhr.onload = function() {
+        if (xhr.status === 200) {
+            document.getElementById(id).innerHTML = xhr.responseText;
+        }
+    };
+    xhr.onerror = function() {
+        console.error('Failed to load ' + file);
+    };
+    xhr.send();
+}
+
+loadComponent("header", "header.html");
+loadComponent("footer", "footer.html");
+</script>
+
+<!-- service section slider script-->
+
+<script>
+(function () {
+  const mediaTrack = document.getElementById('mediaTrack');
+  const cardsTrack = document.getElementById('cardsTrack');
+  const dots = document.querySelectorAll('.services-dot');
+  const total = dots.length;
+  let index = 0;
+  let timer;
+
+  function goTo(i) {
+    index = i;
+    mediaTrack.style.transform = `translateX(-${index * (100 / total)}%)`;
+    cardsTrack.style.transform = `translateY(-${index * (100 / total)}%)`;
+    dots.forEach((d, di) => d.classList.toggle('active', di === index));
+  }
+
+  function next() {
+    goTo((index + 1) % total);
+  }
+
+  function startAutoplay() {
+    timer = setInterval(next, 4000);
+  }
+
+  function stopAutoplay() {
+    clearInterval(timer);
+  }
+
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      stopAutoplay();
+      goTo(parseInt(dot.dataset.index, 10));
+      startAutoplay();
+    });
+  });
+
+  const slider = document.getElementById('servicesSlider');
+  slider.addEventListener('mouseenter', stopAutoplay);
+  slider.addEventListener('mouseleave', startAutoplay);
+
+  startAutoplay();
+})();
+</script>
+
+<!-- how-to-book scroll-driven car script -->
+<script>
+(function () {
+  const wrapper = document.getElementById('stepsVertical');
+  if (!wrapper) return;
+
+  const fill = document.getElementById('stepsTrackFill');
+  const car = document.getElementById('stepsCar');
+  const steps = document.querySelectorAll('.step-row');
+  let ticking = false;
+
+  function update() {
+    const rect = wrapper.getBoundingClientRect();
+    const viewportH = window.innerHeight;
+    const triggerPoint = viewportH * 0.65;
+
+    // 0 when the wrapper top hits the trigger line, 1 once its full height has scrolled past it
+    let progress = (triggerPoint - rect.top) / rect.height;
+    progress = Math.max(0, Math.min(1, progress));
+
+    const pct = progress * 100;
+    fill.style.height = pct + '%';
+    car.style.top = pct + '%';
+
+    const lastIndex = steps.length - 1;
+    steps.forEach((step, i) => {
+      const stepProgress = i / lastIndex;
+      step.classList.toggle('active', progress >= stepProgress - 0.04);
+    });
+
+    ticking = false;
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      requestAnimationFrame(update);
+      ticking = true;
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+
+
+<!-- reviews slider script -->
+<script>
+(function () {
+  const track = document.getElementById('reviewsTrack');
+  const prevBtn = document.getElementById('reviewPrev');
+  const nextBtn = document.getElementById('reviewNext');
+  const counter = document.getElementById('reviewCounter');
+  if (!track) return;
+
+  const cards = track.querySelectorAll('.review-ticket');
+  const total = cards.length;
+  let index = 0;
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  function update() {
+    track.style.transform = `translateX(-${index * 100}%)`;
+    counter.textContent = `${pad(index + 1)} / ${pad(total)}`;
+    prevBtn.disabled = index === 0;
+    nextBtn.disabled = index === total - 1;
+  }
+
+  prevBtn.addEventListener('click', () => {
+    if (index > 0) { index--; update(); }
+  });
+  nextBtn.addEventListener('click', () => {
+    if (index < total - 1) { index++; update(); }
+  });
+
+  update();
+})();
+</script>
+
+<!-- reviews slider script -->
+<script>
+(function () {
+  const track = document.getElementById('reviewsTrack');
+  const prevBtn = document.getElementById('reviewPrev');
+  const nextBtn = document.getElementById('reviewNext');
+  const counter = document.getElementById('reviewCounter');
+  if (!track) return;
+
+  const cards = track.querySelectorAll('.review-ticket');
+  const total = cards.length;
+  let index = 0;
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  function update() {
+    track.style.transform = `translateY(-${index * 100}%)`;
+    counter.textContent = `${pad(index + 1)} / ${pad(total)}`;
+    prevBtn.disabled = index === 0;
+    nextBtn.disabled = index === total - 1;
+  }
+
+  prevBtn.addEventListener('click', () => {
+    if (index > 0) { index--; update(); }
+  });
+  nextBtn.addEventListener('click', () => {
+    if (index < total - 1) { index++; update(); }
+  });
+
+  update();
+})();
+</script>
+
+</body>
+</html>

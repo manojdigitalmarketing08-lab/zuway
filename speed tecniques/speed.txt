@@ -1,0 +1,17 @@
+<!-- add defer so it never blocks parsing, even if placed early -->
+<script defer>
+(function () {
+  // ...same code...
+})();
+</script>
+
+
+
+<!-- lazy-load images NOT visible on first paint -->
+<img id="servicesImg" src="images/service-oneway.jpg" alt="Oneway Trip" loading="eager">
+<!-- eager for the first/default image since it's above the fold in this section,
+     but if you preload other service images anywhere, mark those loading="lazy" -->
+
+
+<!-- preload the first image so there's no flash-of-empty on page load -->
+<link rel="preload" as="image" href="images/service-oneway.jpg">
