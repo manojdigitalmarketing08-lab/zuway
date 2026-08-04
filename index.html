@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zuway — Book a Cab in Madurai</title>
-  <meta name="description" content="Zuway offers local, outstation, and airport cab bookings in Madurai. Transparent fares, verified drivers, on-time pick-up.">
-
+  <title>Cab Service in Tamil Nadu | Zuway Taxi Booking</title>
+  <meta name="description" content="Book a reliable cab service in Tamil Nadu with Zuway — fixed fares, verified drivers, 24x7 dispatch across 21 cities. Oneway, round trip, and airport taxi booking.">
+  <meta name="robots" content="noindex, nofollow">
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700,800&display=swap">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   <!-- Icons (Lucide via CDN, static SVGs used inline instead to avoid JS dependency) -->
 
@@ -17,6 +18,8 @@
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/header.css">
 <link rel="stylesheet" href="css/footer.css">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- Favicon placeholder -->
   <link rel="icon" href="data:,">
@@ -29,11 +32,14 @@
 
   <!-- ============ HERO + BOOKING TICKET ============ -->
   <section class="hero" id="book">
-    <div class="container hero-inner">
-      <div class="hero-copy">
+    <div class="container">
+    <div class="hero-inner row align-items-start">
+      <div class="hero-copy col-12 col-lg-7">
         <p class="eyebrow">Local · Outstation · Airport</p>
-        <h1>Madurai's ride, <br>booked in a minute.</h1>
-        <p class="hero-sub">From temple-street errands to a sunrise run to Rameswaram — one number, one app, no haggling over fare.</p>
+        <h1>Cab Service in Tamil Nadu, Built Around You
+</h1>
+        <p class="hero-sub">Zuway is a taxi service in Tamil Nadu built on upfront pricing, background-checked drivers, and zero mid-trip surprises. Whether you're crossing town for a meeting or heading out on a multi-city outstation run, the fare on your screen is the fare you pay at the destination gate.
+</p>
         <div class="hero-stats">
           <div><strong>8,400+</strong><span>Rides this month</span></div>
           <div><strong>4.7 / 5</strong><span>Average rating</span></div>
@@ -42,49 +48,104 @@
       </div>
 
       <!-- Signature: ticket-style booking widget -->
-      <form class="ticket booking-ticket">
+      <form class="ticket booking-ticket col-12 col-lg-5" id="bookingForm" action="save_booking.php" method="POST" novalidate>
         <div class="ticket-row ticket-head">
           <span class="ticket-label">Boarding</span>
           <span class="ticket-code">ZUW–001</span>
         </div>
 
-        <div class="ticket-field-group">
-          <div class="ticket-field">
+        <div class="row g-2 mb-3">
+          <div class="col-6 ticket-field">
             <label for="pickup">Pick-up</label>
-            <input type="text" id="pickup" placeholder="Anna Bus Stand, Madurai">
+            <select id="pickup" name="pickup" required>
+              <option value="" disabled selected>Select pick-up city</option>
+              <option>Coimbatore</option>
+              <option>Salem</option>
+              <option>Chennai</option>
+              <option>Tirupur</option>
+              <option>Trichy</option>
+              <option>Karur</option>
+              <option>Namakkal</option>
+              <option>Madurai</option>
+              <option>Pollachi</option>
+              <option>Erode</option>
+              <option>Vellore</option>
+              <option>Hosur</option>
+              <option>Tirunelveli</option>
+              <option>Thanjavur</option>
+              <option>Mettupalayam</option>
+              <option>Dindigul</option>
+              <option>Villupuram</option>
+              <option>Krishnagiri</option>
+              <option>Thoothukudi</option>
+              <option>Kanyakumari</option>
+              <option>Nagercoil</option>
+            </select>
           </div>
-          <div class="ticket-field">
+          <div class="col-6 ticket-field">
             <label for="drop">Drop</label>
-            <input type="text" id="drop" placeholder="Rameswaram">
+            <select id="drop" name="drop" required>
+              <option value="" disabled selected>Select drop city</option>
+              <option>Coimbatore</option>
+              <option>Salem</option>
+              <option>Chennai</option>
+              <option>Tirupur</option>
+              <option>Trichy</option>
+              <option>Karur</option>
+              <option>Namakkal</option>
+              <option>Madurai</option>
+              <option>Pollachi</option>
+              <option>Erode</option>
+              <option>Vellore</option>
+              <option>Hosur</option>
+              <option>Tirunelveli</option>
+              <option>Thanjavur</option>
+              <option>Mettupalayam</option>
+              <option>Dindigul</option>
+              <option>Villupuram</option>
+              <option>Krishnagiri</option>
+              <option>Thoothukudi</option>
+              <option>Kanyakumari</option>
+              <option>Nagercoil</option>
+            </select>
           </div>
         </div>
 
         <div class="ticket-punch" aria-hidden="true"></div>
 
-        <div class="ticket-field-group ticket-field-group--tight">
-          <div class="ticket-field">
+        <div class="row g-2 mb-3">
+          <div class="col-6 ticket-field">
             <label for="date">Date</label>
-            <input type="date" id="date">
+            <input type="date" id="date" name="date" required>
           </div>
-          <div class="ticket-field">
+          <div class="col-6 ticket-field">
             <label for="time">Time</label>
-            <input type="time" id="time">
+            <input type="time" id="time" name="time" required>
           </div>
         </div>
 
-        <div class="ticket-field">
-          <label for="triptype">Trip type</label>
-          <select id="triptype">
-            <option>Oneway Trip</option>
-            <option>Round Trip</option>
-            <option>Hourly Rental</option>
-            <option>Airport Transfer</option>
-          </select>
+        <div class="row g-2 mb-3">
+          <div class="col-6 ticket-field">
+            <label for="triptype">Trip type</label>
+            <select id="triptype" name="triptype" required>
+              <option>Oneway Trip</option>
+              <option>Round Trip</option>
+              <option>Hourly Rental</option>
+              <option>Airport Transfer</option>
+            </select>
+          </div>
+
+          <div class="col-6 ticket-field">
+            <label for="phone">Phone / WhatsApp</label>
+            <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required pattern="[0-9+\s\-]{10,15}">
+          </div>
         </div>
 
         <button type="submit" class="btn btn-primary ticket-submit">Check Fare &amp; Book</button>
         <p class="ticket-fine">*Toll, parking &amp; GST charged extra. Fixed fare, no surge.</p>
+        <p class="ticket-feedback" role="status" aria-live="polite"></p>
       </form>
+    </div>
     </div>
 
 
@@ -146,21 +207,21 @@
 
     <div class="about-copy">
       <p class="eyebrow eyebrow--capsule">About Zuway</p>
-      <h2 class="section-title">Built by people who actually drive these roads</h2>
-      <p class="about-lead">Outstation booking in Madurai used to mean phone calls, guesswork, and a fare that changed at the toll gate. We fixed that — one dispatch desk, one fixed quote, drivers who know the Kodai ghats and the Rameswaram causeway by heart.</p>
+      <h2 class="section-title">Tamil Nadu Taxi Service You Can Rely On</h2>
+      <p class="about-lead">Outstation travel across the state used to mean phone calls, guesswork, and a fare that crept up at the toll gate. That changed with one dispatch desk, one fixed quote, and drivers who know the Kodaikanal ghats and the Rameswaram causeway the way locals know their own street. Zuway runs this tamil nadu taxi service on background-checked drivers and route training, so the person who arrives at your gate is the one confirmed on your ticket — no last-minute swaps, no unfamiliar faces on a hill road after dark.</p>
 
       <ul class="about-list">
         <li><span class="about-check">✓</span> Fare locked before you confirm — no toll-gate surprises</li>
-        <li><span class="about-check">✓</span> Every driver background-checked and route-trained</li>
+        <li><span class="about-check">✓</span> Every driver background-checked and route-trained for state highways</li>
         <li><span class="about-check">✓</span> Live GPS trip-sharing for family back home</li>
-        <li><span class="about-check">✓</span> Human dispatch desk, 24×7 — no bot loop</li>
+        <li><span class="about-check">✓</span> 24/7 taxi service dispatch desk — a human on the line, not a bot loop</li>
       </ul>
 
       <a href="#book" class="btn btn-primary">Book your first ride</a>
     </div>
 
     <div class="about-media">
-      <img src="images/our-approach.webp" alt="Zuway driver beside cab on a Madurai outstation route">
+      <img src="images/About Us.webp" alt="Zuway driver beside cab on a Madurai outstation route">
       <div class="about-stat">
         <strong>6+</strong>
         <span>Years on these roads</span>
@@ -178,7 +239,7 @@
     <div class="section-head-row">
       <div>
         <p class="eyebrow eyebrow--capsule">Our Fleet</p>
-        <h2 class="section-title">A cab for every kind of trip</h2>
+        <h2 class="section-title">Every Tamil Nadu Taxi, One Fixed Fare</h2>
       </div>
       <a href="#book" class="section-link">Check fares →</a>
     </div>
@@ -188,7 +249,7 @@
      <div class="col-12 col-sm-6 col-lg-3">
       <article class="fleet-card h-100">
         <div class="fleet-media">
-          <img src="images/fleet-mini.jpg" alt="Mini hatchback cab">
+          <img src="images/cars pic/Mini_Cooper_on_white_background.webp" alt="Mini hatchback cab">
           <span class="fleet-tag">Most booked</span>
         </div>
         <div class="fleet-body">
@@ -197,7 +258,7 @@
             <span>👤 4</span>
             <span>🧳 2 bags</span>
           </div>
-          <p class="fleet-desc">Best for city rides and short oneway trips.</p>
+          <p class="fleet-desc">Best for city rides and short one way taxi hops.</p>
           <div class="fleet-price">
             <span class="fleet-price-value">₹11</span>
             <span class="fleet-price-note">/km onwards</span>
@@ -210,7 +271,7 @@
     <div class="col-12 col-sm-6 col-lg-3">
       <article class="fleet-card h-100">
         <div class="fleet-media">
-          <img src="images/fleet-sedan.jpg" alt="Sedan cab">
+          <img src="images/cars pic/Luxury_sedan_car_white_background.webp" alt="Sedan cab">
         </div>
         <div class="fleet-body">
           <h3>Sedan</h3>
@@ -218,7 +279,7 @@
             <span>👤 4</span>
             <span>🧳 3 bags</span>
           </div>
-          <p class="fleet-desc">Extra legroom for outstation and airport runs.</p>
+          <p class="fleet-desc">Extra legroom for outstation trips and airport transfers across Tamil Nadu.</p>
           <div class="fleet-price">
             <span class="fleet-price-value">₹14</span>
             <span class="fleet-price-note">/km onwards</span>
@@ -232,7 +293,7 @@
     <div class="col-12 col-sm-6 col-lg-3">
       <article class="fleet-card h-100">
         <div class="fleet-media">
-          <img src="images/fleet-suv.jpg" alt="SUV cab">
+          <img src="images/cars pic/Premium_SUV_on_white_background.webp" alt="SUV cab">
         </div>
         <div class="fleet-body">
           <h3>SUV</h3>
@@ -240,7 +301,7 @@
             <span>👤 6-7</span>
             <span>🧳 4 bags</span>
           </div>
-          <p class="fleet-desc">Room for family or group trips to Kodai and beyond.</p>
+          <p class="fleet-desc">Room for family and group trips to Kodaikanal and beyond.</p>
           <div class="fleet-price">
             <span class="fleet-price-value">₹19</span>
             <span class="fleet-price-note">/km onwards</span>
@@ -255,7 +316,7 @@
     <div class="col-12 col-sm-6 col-lg-3">
       <article class="fleet-card h-100">
         <div class="fleet-media">
-          <img src="images/fleet-tempo.jpg" alt="Tempo traveller">
+          <img src="images/cars pic/Force_Tempo_Traveller.webp" alt="Tempo traveller">
         </div>
         <div class="fleet-body">
           <h3>Tempo Traveller</h3>
@@ -263,7 +324,7 @@
             <span>👤 12-14</span>
             <span>🧳 8 bags</span>
           </div>
-          <p class="fleet-desc">Group tours, temple visits, and events.</p>
+          <p class="fleet-desc">Group tours, temple visits, and tempo traveller rental for events.</p>
           <div class="fleet-price">
             <span class="fleet-price-value">₹28</span>
             <span class="fleet-price-note">/km onwards</span>
@@ -283,18 +344,18 @@
 <section class="our-services bg-black section-fade" id="our-services">
   <div class="container">
     <p class="eyebrow eyebrow--capsule eyebrow--on-dark">Our Services</p>
-    <h2 class="section-title">Taxi services we offer</h2>
-    <p class="services-lead">Four ways to book with Zuway — each with a fixed quote up front, verified drivers, and no surge pricing, whether it's a five-minute city hop or a five-day outstation run.</p>
+    <h2 class="section-title">Best Cab Service in Tamilnadu, Trip by Trip</h2>
+    <p class="services-lead">Four booking types cover almost every kind of trip drivers here get asked for. Each comes with a fixed quote before you confirm, a verified driver, and zero surge pricing — whether it's a five-minute hop across town or a five-day outstation run to the hills. Search for the best cab service in tamilnadu and most people land on one of these four: oneway, round trip, hourly rental, or airport transfer. Pick the one that matches your plan and the ticket does the rest, tolls and driver allowance included in the number you see.</p>
 
     <div class="services-slider" id="servicesSlider">
 
       <!-- LEFT: horizontal image slider -->
       <div class="services-media">
         <div class="services-media-track" id="mediaTrack">
-          <div class="services-media-slide" style="background-image:url('images/hero-full.webp')"></div>
-          <div class="services-media-slide" style="background-image:url('images/our-approach.webp')"></div>
-          <div class="services-media-slide" style="background-image:url('images/testimonial.webp')"></div>
-          <div class="services-media-slide" style="background-image:url('images/why-choose.webp')"></div>
+          <div class="services-media-slide" style="background-image:url('images/One Way Trip.webp')"></div>
+          <div class="services-media-slide" style="background-image:url('images/Round Trip.webp')"></div>
+          <div class="services-media-slide" style="background-image:url('images/Airport Transfer.webp')"></div>
+          <div class="services-media-slide" style="background-image:url('images/Airport Transfer.webp')"></div>
         </div>
       </div>
 
@@ -305,28 +366,28 @@
           <div class="services-cards-slide">
             <span class="services-slide-num">01</span>
             <h3>Oneway Trip</h3>
-            <p>Point A to point B, city or outstation. Pay only for the distance you travel — not the driver's return leg.</p>
+            <p>Point A to point B, city or outstation. Pay only for the distance you travel — the simplest one way cab service in Tamil Nadu, without the driver's return leg on your bill.</p>
             <a href="oneway.html" class="services-slide-link">Explore Oneway <span>→</span></a>
           </div>
 
           <div class="services-cards-slide">
             <span class="services-slide-num">02</span>
             <h3>Round Trip</h3>
-            <p>Multi-day outstation travel with the same cab and driver waiting at every stop on your itinerary.</p>
+            <p>Multi-day outstation travel with the same cab and driver waiting at every stop on your itinerary — a round trip cab service Tamil Nadu families use for holidays and pilgrimage tours.</p>
             <a href="round-trip.html" class="services-slide-link">Explore Round Trip <span>→</span></a>
           </div>
 
           <div class="services-cards-slide">
             <span class="services-slide-num">03</span>
             <h3>Hourly Rental</h3>
-            <p>Block a cab by the hour for shopping, temple visits, or multi-stop city errands. Wait time included.</p>
+            <p>Block a cab by the hour for shopping, temple visits, or multi-stop city errands, wait time included — a flexible hourly cab rental for however your day unfolds.</p>
             <a href="hourly-rental.html" class="services-slide-link">Explore Hourly <span>→</span></a>
           </div>
 
           <div class="services-cards-slide">
             <span class="services-slide-num">04</span>
             <h3>Airport Transfer</h3>
-            <p>Flight-tracked pick-up at Madurai Airport — your driver waits even if you land late.</p>
+            <p>Flight-tracked pickup at Tamil Nadu's major airports — your driver waits even if you land late, whether it's Madurai, Coimbatore, Chennai, or Trichy.</p>
             <a href="airport-transfer.html" class="services-slide-link">Explore Airport <span>→</span></a>
           </div>
 
@@ -352,8 +413,8 @@
     <div class="section-head-row">
       <div>
         <p class="eyebrow eyebrow--capsule eyebrow--on-dark">Coverage · Western Tamil Nadu</p>
-        <h2 class="section-title">Major cities we run</h2>
-        <p class="coverage-sub">Twenty-one cities across the west — from Coimbatore's mills to Kanyakumari's coastline. One dispatch desk, one fixed fare, however far off the highway your stop is.</p>
+        <h2 class="section-title">Taxi Tamil Nadu Coverage Across 21 Cities</h2>
+        <p class="coverage-sub">From Coimbatore's mills to Kanyakumari's coastline, one dispatch desk quotes the fare and one driver runs the whole route, however far off the highway your stop sits. Book a cab service Chennai to Madurai run, a cab service Coimbatore to Ooty hill climb, or a short cab service Salem hop across town — the same fixed-fare ticket applies everywhere on the list below. Outstation cab service Tamil Nadu customers ask about most often is the Trichy and Thanjavur temple circuit, and both sit inside this same coverage map, quoted the same way as a city ride.</p>
       </div>
       <a href="#routes" class="section-link">See popular routes →</a>
     </div>
@@ -394,8 +455,8 @@
     <div class="section-head-row">
   <div>
     <p class="eyebrow eyebrow--capsule">How It Works</p>
-    <h2 class="section-title">Booked in four steps</h2>
-    <p class="how-to-book-lead">No app download, no back-and-forth calls — just fill the ticket, get your fixed fare, and watch your driver arrive.</p>
+    <h2 class="section-title">One Way Cab Booking Near Me, Simplified</h2>
+    <p class="how-to-book-lead">Booking shouldn't take longer than the ride itself. Fill in pickup and drop, pick a date, and the fare shows up before you confirm — no app download, no back-and-forth calls with a call centre. It's built to answer the exact one way cab booking near me search that sends most people here: type your stops, get a number, get a driver. Round trips, hourly blocks, and airport runs follow the same four-step ticket.</p>
   </div>
   <a href="#book" class="section-link">Start booking →</a>
 </div>
@@ -503,8 +564,8 @@
   <div class="container why-inner">
     <div class="why-copy">
       <p class="eyebrow eyebrow--capsule">Why Zuway</p>
-      <h2 class="section-title">Built for how Madurai actually travels</h2>
-      <p class="why-sub">No commission-hungry drivers, no surge pricing during temple festivals. Just a fare you're told upfront, and a driver who shows up.</p>
+      <h2 class="section-title">Oneway Drop Taxi Low Price, Verified Every Time</h2>
+      <p class="why-sub">Commission-hungry drivers and surge pricing during temple festival season are the two complaints riders bring up most about other apps in this state. Neither happens here — the fare is quoted before you confirm and stays fixed for the whole trip, tolls and driver allowance included. Search oneway drop taxi low price and you'll find this is built for exactly that: a single quoted number for a single-direction trip, no return-leg charge folded into your bill.</p>
       <a href="#book" class="btn btn-primary">Book your ride →</a>
     </div>
 
@@ -512,22 +573,22 @@
       <div class="why-item">
         <span class="why-number">01</span>
         <h3>Fixed fare, quoted first</h3>
-        <p>Your fare is shown before you confirm — km, hours and tolls included in the estimate.</p>
+        <p>Your fare is locked in before you confirm the ticket — kilometres, hours, and tolls are already worked into the number, so nothing changes once the driver starts toward your destination.</p>
       </div>
       <div class="why-item">
         <span class="why-number">02</span>
         <h3>Verified local drivers</h3>
-        <p>Every driver is background-checked and trained on the outstation routes they run.</p>
+        <p>Every driver clears a background check and route training before taking a booking, and knows the outstation roads — Kodaikanal's hairpin bends included — better than a map app would.</p>
       </div>
       <div class="why-item">
         <span class="why-number">03</span>
         <h3>Live trip tracking</h3>
-        <p>Share your trip link with family — they can watch the route in real time.</p>
+        <p>Share your live trip link with family the moment the driver starts moving, and they can follow the route in real time until you're dropped at the door.</p>
       </div>
       <div class="why-item">
         <span class="why-number">04</span>
         <h3>24×7 dispatch desk</h3>
-        <p>Call or WhatsApp any hour — a human answers, not a bot loop.</p>
+        <p>Call or WhatsApp the dispatch desk at any hour and a person answers — not a chatbot loop reading a script back at you.</p>
       </div>
     </div>
   </div>
@@ -539,8 +600,8 @@
 
     <div class="reviews-copy">
       <p class="eyebrow eyebrow--capsule">Customer Reviews</p>
-      <h2 class="section-title">Riders who've made the trip</h2>
-      <p class="reviews-sub">No commission-hungry drivers, no surge pricing — just real trips, told straight.</p>
+      <h2 class="section-title">Cab Booking Near Me: Riders Who Made the Trip</h2>
+      <p class="reviews-sub">Most of these riders started the same way — typing cab booking near me at an odd hour and hoping someone would actually pick up. What they found on the other end sits below: real trips, told the way riders actually talk about them.</p>
 
       <div class="reviews-nav">
         <button class="reviews-arrow" id="reviewPrev" aria-label="Previous review">
@@ -701,7 +762,7 @@
     <div class="container app-cta-inner">
       <div>
         <h2>Get the Zuway app</h2>
-        <p>Track fares, save routes, and rebook your last trip in two taps.</p>
+        <p>Track fares, save your favourite routes, and rebook your last trip in two taps — no need to fill the ticket twice.</p>
       </div>
       <div class="app-buttons">
         <a href="#" class="btn btn-store">▶ Google Play</a>
@@ -717,8 +778,8 @@
     <div class="faq-copy">
       <p class="eyebrow eyebrow--capsule">FAQs</p>
       <h2 class="section-title">Questions, answered</h2>
-      <p class="faq-sub">Everything riders usually ask before their first Zuway trip. Can't find it here — call the dispatch desk, 24×7.</p>
-      <a href="tel:+910000000000" class="btn btn-outline faq-call">Call dispatch desk</a>
+      <p class="faq-sub"> Can't find your question here? </p>
+      <a href="tel:+918248075719" class="btn btn-outline faq-call">Call dispatch desk</a>
     </div>
 
     <div class="faq-list">
@@ -730,7 +791,7 @@
           <span class="faq-icon" aria-hidden="true"></span>
         </summary>
         <div class="faq-answer">
-          <p>Your fare is quoted upfront on the ticket before you confirm — base km rate, estimated tolls, and driver allowance for outstation trips are all included. No surge pricing, no meter running while you wait.</p>
+          <p>Your fare is quoted upfront before you confirm — base kilometre rate, tolls, and driver allowance for outstation trips are included. This tamil nadu taxi fare stays fixed once confirmed, with no surge pricing or meter games.</p>
         </div>
       </details>
 
@@ -741,7 +802,7 @@
           <span class="faq-icon" aria-hidden="true"></span>
         </summary>
         <div class="faq-answer">
-          <p>Yes — cancel free up to 2 hours before pickup. Inside that window, a small cancellation charge applies to cover the driver's dispatch. Rescheduling is free any time before the driver starts the trip.</p>
+          <p>Yes — cancel free up to 2 hours before pickup. Inside that window, a small cancellation charge covers the driver's dispatch cost. Rescheduling stays free any time before the driver actually starts your trip.</p>
         </div>
       </details>
 
@@ -752,7 +813,7 @@
           <span class="faq-icon" aria-hidden="true"></span>
         </summary>
         <div class="faq-answer">
-          <p>Every driver goes through ID and license verification plus a background check before onboarding, and is trained on the specific outstation routes they run — Kodaikanal ghats, Rameswaram causeway, and beyond.</p>
+          <p>Every driver clears ID and licence verification plus a background check before onboarding, then trains on the specific outstation routes they run — Kodaikanal's ghats, the Rameswaram causeway, and beyond.</p>
         </div>
       </details>
 
@@ -763,18 +824,18 @@
           <span class="faq-icon" aria-hidden="true"></span>
         </summary>
         <div class="faq-answer">
-          <p>UPI, cards, and cash are all accepted directly with the driver at trip end. For corporate or repeat bookings, we also support invoiced monthly billing — ask the dispatch desk to set this up.</p>
+          <p>UPI, cards, and cash are all accepted directly with the driver at trip end. Corporate or repeat bookings can also use invoiced monthly billing — ask the dispatch desk to set it up.</p>
         </div>
       </details>
 
       <details class="faq-item">
         <summary class="faq-question">
           <span class="faq-number">05</span>
-          <span class="faq-question-text">Do you cover destinations outside Madurai?</span>
+          <span class="faq-question-text">Which cities does this cab service in tamilnadu cover?</span>
           <span class="faq-icon" aria-hidden="true"></span>
         </summary>
         <div class="faq-answer">
-          <p>Yes — Kodaikanal, Rameswaram, Palani, Thoothukudi, Kanyakumari, and Nagercoil are all regular outstation routes, alongside local city rides and airport transfers within Madurai.</p>
+          <p>Coimbatore, Salem, Chennai, Trichy, Madurai, and seventeen more cities across the state are all regular routes, alongside outstation runs to Kodaikanal, Rameswaram, and Kanyakumari, plus local city rides and airport transfers.</p>
         </div>
       </details>
 
@@ -785,7 +846,7 @@
           <span class="faq-icon" aria-hidden="true"></span>
         </summary>
         <div class="faq-answer">
-          <p>No — book directly on this site with the ticket form, or call/WhatsApp the dispatch desk. The app is available if you want saved routes and one-tap rebooking, but it's never required.</p>
+          <p>No — book directly on this site with the ticket form, or call and WhatsApp the dispatch desk instead. The app exists for saved routes and one-tap rebooking, but it's never required to book a ride.</p>
         </div>
       </details>
 
@@ -924,39 +985,6 @@ loadComponent("footer", "footer.html");
   function pad(n) { return String(n).padStart(2, '0'); }
 
   function update() {
-    track.style.transform = `translateX(-${index * 100}%)`;
-    counter.textContent = `${pad(index + 1)} / ${pad(total)}`;
-    prevBtn.disabled = index === 0;
-    nextBtn.disabled = index === total - 1;
-  }
-
-  prevBtn.addEventListener('click', () => {
-    if (index > 0) { index--; update(); }
-  });
-  nextBtn.addEventListener('click', () => {
-    if (index < total - 1) { index++; update(); }
-  });
-
-  update();
-})();
-</script>
-
-<!-- reviews slider script -->
-<script>
-(function () {
-  const track = document.getElementById('reviewsTrack');
-  const prevBtn = document.getElementById('reviewPrev');
-  const nextBtn = document.getElementById('reviewNext');
-  const counter = document.getElementById('reviewCounter');
-  if (!track) return;
-
-  const cards = track.querySelectorAll('.review-ticket');
-  const total = cards.length;
-  let index = 0;
-
-  function pad(n) { return String(n).padStart(2, '0'); }
-
-  function update() {
     track.style.transform = `translateY(-${index * 100}%)`;
     counter.textContent = `${pad(index + 1)} / ${pad(total)}`;
     prevBtn.disabled = index === 0;
@@ -973,6 +1001,9 @@ loadComponent("footer", "footer.html");
   update();
 })();
 </script>
+
+<script src="js/script.js"></script>
+<script src="js/booking-form.js"></script>
 
 </body>
 </html>

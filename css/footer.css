@@ -24,6 +24,24 @@
   font-family: var(--font-mono);
   color: var(--gold-400);
   font-weight: 600;
+  display: block;
+}
+
+.footer-email {
+  font-family: var(--font-mono);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.88rem;
+  display: block;
+  margin-top: 6px;
+}
+.footer-email:hover { color: var(--gold-400); }
+
+.footer-address {
+  font-style: normal;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.55);
+  margin-top: 14px;
 }
 
 .footer-col h4 {

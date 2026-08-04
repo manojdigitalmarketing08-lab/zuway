@@ -14,8 +14,8 @@
   --line: rgba(11, 11, 12, 0.14);
   --line-light: rgba(255, 255, 255, 0.16);
 
-  --font-display: 'Fraunces', serif;
-  --font-body: 'Work Sans', sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'General Sans', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
   --radius-sm: 6px;
@@ -152,14 +152,14 @@ h1, h2, h3 {
 .hero {
   background: var(--ink-900);
   color: var(--paper-0);
-  padding: 72px 0 50px;
+  padding: clamp(28px, 9vh, 72px) 0 clamp(24px, 6vh, 50px);
 }
 
+/* .hero-inner is a Bootstrap .row; drive its gutters with vh so they
+   compress on short viewports (iPhone SE etc.) instead of a fixed px gap */
 .hero-inner {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 56px;
-  align-items: start;
+  --bs-gutter-x: clamp(28px, 4vw, 56px);
+  --bs-gutter-y: clamp(28px, 6vh, 56px);
 }
 
 .eyebrow {
@@ -168,26 +168,26 @@ h1, h2, h3 {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--gold-400);
-  margin-bottom: 18px;
+  margin-bottom: clamp(10px, 2vh, 18px);
 }
 
 .hero h1 {
-  font-size: clamp(2.4rem, 4.4vw, 3.6rem);
-  margin-bottom: 20px;
+  font-size: clamp(1.9rem, 4vw + 2vh, 3.6rem);
+  margin-bottom: clamp(12px, 2.5vh, 20px);
 }
 
 .hero-sub {
   font-size: 1.08rem;
   color: rgba(255, 255, 255, 0.72);
   max-width: 46ch;
-  margin-bottom: 40px;
+  margin-bottom: clamp(20px, 5vh, 40px);
 }
 
 .hero-stats {
   display: flex;
-  gap: 36px;
+  gap: clamp(20px, 4vw, 36px);
   border-top: 1px solid var(--line-light);
-  padding-top: 24px;
+  padding-top: clamp(14px, 3vh, 24px);
 }
 .hero-stats div { display: flex; flex-direction: column; gap: 4px; }
 .hero-stats strong {
@@ -198,6 +198,12 @@ h1, h2, h3 {
 .hero-stats span {
   font-size: 0.82rem;
   color: rgba(255, 255, 255, 0.6);
+}
+
+@media (max-height: 700px) and (max-width: 560px) {
+  .hero-sub { margin-bottom: 20px; }
+  .hero-stats { gap: 20px; padding-top: 12px; }
+  .hero-stats strong { font-size: 1.1rem; }
 }
 
 /* ==========================================================
@@ -234,21 +240,16 @@ h1, h2, h3 {
   font-weight: 600;
 }
 
-.ticket-field-group {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 14px;
-  margin-bottom: 14px;
-}
-.ticket-field-group--tight { grid-template-columns: 1fr 1fr; }
-
 .ticket-field {
   display: flex;
   flex-direction: column;
   gap: 6px;
   margin-bottom: 14px;
+  min-width: 0; /* Bootstrap's .col-* still needs this to shrink below a <select>'s intrinsic content width */
 }
-.ticket-field-group .ticket-field { margin-bottom: 0; }
+/* pickup/drop and date/time use Bootstrap's .row/.col-6 for layout;
+   the row's own g-2/mb-3 utilities handle spacing, so zero this out */
+.row > .ticket-field { margin-bottom: 0; }
 
 .ticket-field label {
   font-size: 0.74rem;
@@ -260,16 +261,68 @@ h1, h2, h3 {
 
 .ticket-field input,
 .ticket-field select {
+  width: 100%;
+  min-width: 0;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   padding: 10px 12px;
   font-size: 0.95rem;
   background: var(--paper-50);
 }
+
+.ticket-field select {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .ticket-field input:focus,
 .ticket-field select:focus {
   border-color: var(--gold-500);
   background: var(--paper-0);
+}
+
+.ticket-field select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B0B0C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+.ticket-field select:invalid {
+  color: var(--ink-700);
+}
+
+.ticket-feedback {
+  margin-top: 12px;
+  font-size: 0.82rem;
+  text-align: center;
+  min-height: 1.2em;
+}
+.ticket-feedback--success { color: #1a7f37; }
+.ticket-feedback--error { color: #c0392b; }
+
+@media (max-width: 560px) {
+  .ticket-field select {
+    background-position: right 10px center;
+    background-size: 14px;
+    padding-right: 30px;
+  }
+  .col-6.ticket-field select {
+    font-size: 0.86rem;
+    padding: 10px 26px 10px 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .col-6.ticket-field select {
+    font-size: 0.8rem;
+    padding: 9px 22px 9px 8px;
+  }
 }
 
 /* dashed perforation + punched circles, ticket-stub motif */
@@ -550,19 +603,16 @@ h1, h2, h3 {
    RESPONSIVE
    ========================================================== */
 @media (max-width: 900px) {
-  .hero-inner { grid-template-columns: 1fr; }
   .why-inner { grid-template-columns: 1fr; }
   .why-grid { grid-template-columns: 1fr; }
   .card-grid--4 { grid-template-columns: 1fr 1fr; }
   .card-grid--3 { grid-template-columns: 1fr; }
   .footer-inner { grid-template-columns: 1fr; }
-  .nav { display: none; }
 }
 
 @media (max-width: 560px) {
   .card-grid--4 { grid-template-columns: 1fr; }
   .header-phone { display: none; }
-  .ticket-field-group--tight { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -836,13 +886,15 @@ h1, h2, h3 {
    OUR SERVICES — synced dual slider
    ========================================================== */
 .our-services { padding: 96px 0; }
-.our-services .section-title { color: var(--paper-0); margin-top: 4px; }
+.our-services > .container > .eyebrow { text-align: center; }
+.our-services .section-title { color: var(--paper-0); margin-top: 4px; text-align: center; }
 
 .services-lead {
   font-size: 1.05rem;
   color: rgba(255, 255, 255, 0.65);
-  max-width: 60ch;
-  margin: 16px 0 48px;
+  max-width: 75ch;
+  margin: 16px auto 48px;
+  text-align: center;
 }
 
 .services-slider {
@@ -1048,11 +1100,23 @@ background: linear-gradient(
   padding: 88px 0;
 }
 
+.coverage .section-head-row {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.coverage .section-head-row > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .coverage-sub {
   color: rgba(255, 255, 255, 0.68);
   font-size: 1rem;
-  max-width: 60ch;
-  margin-top: 4px;
+  max-width: 75ch;
+  margin: 4px auto 0;
 }
 
 .coverage .section-link { color: var(--gold-400); }
@@ -1344,11 +1408,23 @@ background: linear-gradient(
 .how-to-book .section-title { color: var(--paper-0); }
 .how-to-book .section-link { color: var(--gold-400); }
 
+.how-to-book .section-head-row {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.how-to-book .section-head-row > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .how-to-book-lead {
   color: rgba(255, 255, 255, 0.72);
   font-size: 1rem;
-  max-width: 56ch;
-  margin-top: 10px;
+  max-width: 70ch;
+  margin: 10px auto 0;
 }
 
 @media (max-width: 560px) {
@@ -1473,6 +1549,7 @@ background: linear-gradient(
   font-size: 0.78rem;
   color: var(--ink-700);
   letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 .reviews-stage {
@@ -1680,4 +1757,44 @@ background: linear-gradient(
   .faq-inner { grid-template-columns: 1fr; }
   .faq-copy { position: static; }
   .faq-answer { padding-left: 0; }
+}
+
+
+
+/* ==========================================
+   GLOBAL FONT SYSTEM
+   Display: Space Grotesk (modern, tech-forward headings)
+   Body: General Sans (clean, highly readable)
+   Mono: JetBrains Mono (ticket labels/codes)
+   ========================================== */
+
+h1 {
+    font-size: clamp(2.6rem, 5vw, 4.5rem);
+    font-weight: 700;
+}
+
+h2 {
+    font-size: clamp(2rem, 3vw, 3rem);
+    font-weight: 700;
+}
+
+h3 {
+    font-size: 1.35rem;
+    font-weight: 600;
+}
+
+/* Description/body copy set to semibold for a premium, confident read */
+p,
+li,
+label {
+    font-weight: 600;
+}
+
+/* ==========================================
+   ABOUT
+========================================== */
+
+.about {
+    background: #FFFFFF;
+    padding: 120px 0 80px;
 }
