@@ -595,7 +595,7 @@ h1, h2, h3 {
 }
 .app-cta h2 { font-size: 1.7rem; margin-bottom: 6px; }
 .app-cta p { font-size: 0.95rem; opacity: 0.85; }
-.app-buttons { display: flex; gap: 12px; }
+.app-buttons { display: flex; gap: 12px; justify-content: center; width: 100%; }
 
 
 
@@ -744,6 +744,19 @@ h1, h2, h3 {
   box-shadow: 0 10px 22px -6px rgba(197, 154, 0, 0.45);
 }
 
+/* Coverage / Our Services badges: gold fill, black text in both states */
+.coverage .eyebrow--capsule,
+.our-services .eyebrow--capsule {
+  background: var(--gold-500);
+  color: var(--ink-900);
+}
+
+.coverage .eyebrow--capsule:hover,
+.our-services .eyebrow--capsule:hover {
+  background: var(--gold-400);
+  color: var(--ink-900);
+}
+
 /* ==========================================================
    OUR FLEET
    ========================================================== */
@@ -886,7 +899,7 @@ h1, h2, h3 {
    OUR SERVICES — synced dual slider
    ========================================================== */
 .our-services { padding: 96px 0; }
-.our-services > .container > .eyebrow { text-align: center; }
+.our-services > .container > .eyebrow { display: table; margin: 0 auto 20px; text-align: center; }
 .our-services .section-title { color: var(--paper-0); margin-top: 4px; text-align: center; }
 
 .services-lead {
@@ -1134,6 +1147,7 @@ background: linear-gradient(
   font-size: 0.82rem;
   letter-spacing: 0.02em;
   color: rgba(255, 255, 255, 0.82);
+  background: transparent;
   border: 1px solid var(--line-light);
   border-radius: 999px;
   padding: 9px 18px;
